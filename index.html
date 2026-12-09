@@ -100,6 +100,9 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 .tbtn{width:56px;height:56px;border-radius:18px;background:#fff;font-size:30px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 .tbtn.on{background:#fde047}
 .gal{position:absolute;inset:0;z-index:30;background:rgba(30,27,75,.6);padding:20px;overflow:auto}
+.gal.pick{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-content:flex-start}
+.pgthumb{width:min(30%,200px);aspect-ratio:4/3;padding:4px;border-radius:18px;border:6px solid #fff;background:#fff;cursor:pointer}
+.pgthumb.on{border-color:#facc15}.pgthumb svg{width:100%;height:100%;display:block}
 .gal img{width:min(44%,260px);margin:8px;border-radius:18px;border:6px solid #fff;background:#fff}
 
 /* docteur */
@@ -402,7 +405,7 @@ const MENUS = {
   car:   v=>subMenu(v, G("car"), [{e:"🏁",n:"Circuit",f:gCircuit},{e:"🅿️",n:"Parking",f:gParking},{e:"🎨",n:"Garage peinture",f:gGarage}]),
   ball:  v=>subMenu(v, G("ball"), [{e:"🥅",n:"Tirs au but",f:gFoot},{e:"🏀",n:"Panier",f:gBasket},{e:"🥫",n:"Chamboule-tout",f:gCans}]),
   food:  v=>subMenu(v, G("food"), [{e:"🍔",n:"Burger",f:w=>gFood(w,"burger")},{e:"🍦",n:"Glace",f:w=>gFood(w,"glace")},{e:"🍕",n:"Pizza",f:gPizza}]),
-  color: v=>subMenu(v, G("color"), [{e:"🧺",n:"Ranger les formes",f:gColors},{e:"👕",n:"Habille Nounours",f:gDress},{e:"🔍",n:"Trouve la couleur",f:gFindColor}])
+  color: v=>subMenu(v, G("color"), [{e:"🧺",n:"Ranger les formes",f:gColors},{e:"👕",n:"Habille les copains",f:gDress},{e:"🔍",n:"Trouve la couleur",f:gFindColor}])
 };
 
 /* ================== 1. LETTRES ================== */
@@ -517,16 +520,84 @@ const PAGES = [
    <circle class="rg" cx="200" cy="100" r="34"/><circle class="rg" cx="200" cy="48" r="26"/><circle class="rg" cx="250" cy="80" r="26"/><circle class="rg" cx="250" cy="130" r="26"/><circle class="rg" cx="200" cy="152" r="26"/><circle class="rg" cx="150" cy="130" r="26"/><circle class="rg" cx="150" cy="80" r="26"/>
    <circle class="rg" cx="200" cy="100" r="16"/><circle class="rg" cx="340" cy="50" r="26"/>`
 ];
+
+const PAGES2 = [
+  /* dinosaure + volcan */
+  `<rect class="rg" x="0" y="0" width="400" height="300"/><polygon class="rg" points="250,236 300,120 330,120 390,236"/><path class="rg" d="M300 120 Q315 80 290 60 Q320 70 330 120Z"/>
+   <rect class="rg" x="0" y="236" width="400" height="64"/><circle class="rg" cx="52" cy="48" r="26"/><ellipse class="rg" cx="160" cy="44" rx="40" ry="16"/>
+   <path class="rg" d="M40 236 Q40 170 110 160 L170 158 Q190 110 214 98 Q236 92 238 112 Q236 132 210 140 L206 176 Q206 210 180 236 Z"/>
+   <path class="rg" d="M78 172 Q120 186 170 180 Q176 210 150 228 Q100 230 70 210Z"/>
+   <polygon class="rg" points="70,166 80,146 92,164"/><polygon class="rg" points="96,160 108,138 120,158"/><polygon class="rg" points="124,158 136,136 148,158"/><polygon class="rg" points="152,158 164,138 174,156"/>
+   <path class="rg" d="M40 220 Q8 214 4 236 L40 236Z"/><rect class="rg" x="84" y="224" width="26" height="24" rx="6"/><rect class="rg" x="150" y="224" width="26" height="24" rx="6"/>
+   <circle class="rg" cx="218" cy="110" r="6"/><ellipse class="rg" cx="70" cy="270" rx="26" ry="10"/><ellipse class="rg" cx="300" cy="276" rx="34" ry="12"/>`,
+  /* fusée dans l'espace */
+  `<rect class="rg" x="0" y="0" width="400" height="300"/><circle class="rg" cx="330" cy="230" r="54"/><ellipse class="rg" cx="330" cy="230" rx="86" ry="16"/><circle class="rg" cx="70" cy="60" r="30"/>
+   <circle class="rg" cx="60" cy="52" r="7"/><circle class="rg" cx="82" cy="70" r="5"/>
+   <polygon class="rg" points="40,200 46,214 60,214 49,223 53,238 40,229 27,238 31,223 20,214 34,214"/><polygon class="rg" points="250,40 255,52 268,52 258,60 262,73 250,65 238,73 242,60 232,52 245,52"/>
+   <polygon class="rg" points="350,90 354,99 364,99 356,105 359,115 350,109 341,115 344,105 336,99 346,99"/>
+   <path class="rg" d="M180 210 Q170 120 200 50 Q230 120 220 210 Z"/><path class="rg" d="M190 74 Q200 52 210 74 Z"/>
+   <circle class="rg" cx="200" cy="120" r="16"/><circle class="rg" cx="200" cy="120" r="9"/><path class="rg" d="M180 170 L150 220 L182 210Z"/><path class="rg" d="M220 170 L250 220 L218 210Z"/>
+   <rect class="rg" x="192" y="170" width="16" height="40"/><path class="rg" d="M184 210 Q200 280 216 210 Z"/><path class="rg" d="M192 212 Q200 252 208 212 Z"/>`,
+  /* château */
+  `<rect class="rg" x="0" y="0" width="400" height="300"/><path class="rg" d="M0 250 Q200 210 400 250 L400 300 L0 300Z"/><circle class="rg" cx="350" cy="50" r="26"/><ellipse class="rg" cx="80" cy="46" rx="44" ry="16"/>
+   <rect class="rg" x="110" y="130" width="180" height="110"/><rect class="rg" x="80" y="100" width="50" height="140"/><rect class="rg" x="270" y="100" width="50" height="140"/><rect class="rg" x="175" y="80" width="50" height="60"/>
+   <polygon class="rg" points="72,100 105,46 138,100"/><polygon class="rg" points="262,100 295,46 328,100"/><polygon class="rg" points="168,80 200,30 232,80"/>
+   <path class="rg" d="M105 46 L105 20 L128 28 L105 36"/><path class="rg" d="M295 46 L295 20 L318 28 L295 36"/>
+   <path class="rg" d="M176 240 L176 196 Q200 170 224 196 L224 240Z"/><rect class="rg" x="95" y="130" width="20" height="28" rx="10"/><rect class="rg" x="285" y="130" width="20" height="28" rx="10"/>
+   <rect class="rg" x="190" y="96" width="20" height="26" rx="10"/><rect class="rg" x="130" y="160" width="26" height="30" rx="6"/><rect class="rg" x="244" y="160" width="26" height="30" rx="6"/>`,
+  /* bateau sur la mer */
+  `<rect class="rg" x="0" y="0" width="400" height="300"/><circle class="rg" cx="60" cy="60" r="32"/><ellipse class="rg" cx="300" cy="50" rx="50" ry="18"/>
+   <path class="rg" d="M0 200 Q50 186 100 200 Q150 214 200 200 Q250 186 300 200 Q350 214 400 200 L400 300 L0 300Z"/><path class="rg" d="M0 250 Q50 236 100 250 Q150 264 200 250 Q250 236 300 250 Q350 264 400 250 L400 300 L0 300Z"/>
+   <path class="rg" d="M110 190 L290 190 L260 232 L140 232Z"/><rect class="rg" x="196" y="60" width="8" height="130"/><path class="rg" d="M190 70 L190 180 L120 180Z"/><path class="rg" d="M210 76 L210 180 L280 180Z"/>
+   <path class="rg" d="M204 60 L236 68 L204 76Z"/><circle class="rg" cx="160" cy="210" r="8"/><circle class="rg" cx="200" cy="210" r="8"/><circle class="rg" cx="240" cy="210" r="8"/>
+   <path class="rg" d="M60 270 Q80 256 96 270 Q80 284 60 270Z"/><path class="rg" d="M96 270 L110 260 L110 280Z"/><path class="rg" d="M330 120 Q340 110 350 120 Q360 110 370 120"/>`,
+  /* papillon et fleurs */
+  `<rect class="rg" x="0" y="0" width="400" height="300"/><rect class="rg" x="0" y="236" width="400" height="64"/><circle class="rg" cx="360" cy="40" r="24"/>
+   <ellipse class="rg" cx="160" cy="100" rx="46" ry="38"/><ellipse class="rg" cx="240" cy="100" rx="46" ry="38"/><ellipse class="rg" cx="168" cy="160" rx="34" ry="28"/><ellipse class="rg" cx="232" cy="160" rx="34" ry="28"/>
+   <circle class="rg" cx="152" cy="98" r="14"/><circle class="rg" cx="248" cy="98" r="14"/><circle class="rg" cx="170" cy="162" r="10"/><circle class="rg" cx="230" cy="162" r="10"/>
+   <ellipse class="rg" cx="200" cy="130" rx="10" ry="52"/><circle class="rg" cx="200" cy="72" r="13"/>
+   <rect class="rg" x="56" y="210" width="6" height="40"/><circle class="rg" cx="46" cy="200" r="12"/><circle class="rg" cx="72" cy="200" r="12"/><circle class="rg" cx="59" cy="186" r="12"/><circle class="rg" cx="59" cy="212" r="12"/><circle class="rg" cx="59" cy="199" r="9"/>
+   <rect class="rg" x="336" y="206" width="6" height="44"/><circle class="rg" cx="326" cy="194" r="12"/><circle class="rg" cx="352" cy="194" r="12"/><circle class="rg" cx="339" cy="180" r="12"/><circle class="rg" cx="339" cy="206" r="12"/><circle class="rg" cx="339" cy="193" r="9"/>
+   <path class="rg" d="M62 236 Q86 220 96 236Z"/><path class="rg" d="M336 238 Q312 220 300 238Z"/>`,
+  /* camion de pompiers */
+  `<rect class="rg" x="0" y="0" width="400" height="300"/><rect class="rg" x="0" y="236" width="400" height="64"/><rect class="rg" x="290" y="40" width="90" height="196"/>
+   <rect class="rg" x="304" y="60" width="24" height="26"/><rect class="rg" x="342" y="60" width="24" height="26"/><rect class="rg" x="304" y="104" width="24" height="26"/><rect class="rg" x="342" y="104" width="24" height="26"/>
+   <path class="rg" d="M318 104 Q326 86 320 76 Q336 90 330 104Z"/>
+   <rect class="rg" x="30" y="150" width="190" height="66" rx="6"/><path class="rg" d="M220 216 L220 130 L262 130 L284 172 L284 216Z"/><path class="rg" d="M230 140 L258 140 L274 172 L230 172Z"/>
+   <rect class="rg" x="40" y="128" width="170" height="14"/><path class="rg" d="M60 128 V142 M90 128 V142 M120 128 V142 M150 128 V142 M180 128 V142"/>
+   <rect class="rg" x="238" y="116" width="22" height="14" rx="4"/><circle class="rg" cx="80" cy="220" r="22"/><circle class="rg" cx="80" cy="220" r="9"/><circle class="rg" cx="246" cy="220" r="22"/><circle class="rg" cx="246" cy="220" r="9"/>
+   <rect class="rg" x="50" y="166" width="60" height="30" rx="4"/><rect class="rg" x="130" y="166" width="70" height="30" rx="4"/>`,
+  /* fond marin */
+  `<rect class="rg" x="0" y="0" width="400" height="300"/><path class="rg" d="M0 250 Q100 230 200 252 Q300 270 400 246 L400 300 L0 300Z"/>
+   <path class="rg" d="M60 250 Q40 200 64 160 Q80 200 70 250Z"/><path class="rg" d="M84 250 Q96 196 80 140 Q112 190 98 250Z"/><path class="rg" d="M330 250 Q312 196 340 150 Q356 200 344 250Z"/>
+   <path class="rg" d="M130 110 Q180 70 230 110 Q180 150 130 110Z"/><path class="rg" d="M230 110 L262 84 L262 136Z"/><circle class="rg" cx="152" cy="104" r="7"/><path class="rg" d="M170 90 Q178 110 170 130"/>
+   <path class="rg" d="M240 190 Q270 166 300 190 Q270 214 240 190Z"/><path class="rg" d="M300 190 L322 174 L322 206Z"/><circle class="rg" cx="256" cy="186" r="5"/>
+   <polygon class="rg" points="170,232 178,248 196,250 182,262 186,280 170,270 154,280 158,262 144,250 162,248"/>
+   <path class="rg" d="M250 262 Q270 236 290 262Z"/><circle class="rg" cx="110" cy="60" r="9"/><circle class="rg" cx="124" cy="40" r="6"/><circle class="rg" cx="300" cy="60" r="10"/><circle class="rg" cx="314" cy="36" r="6"/>`,
+  /* gâteau d'anniversaire */
+  `<rect class="rg" x="0" y="0" width="400" height="300"/><rect class="rg" x="0" y="250" width="400" height="50"/><ellipse class="rg" cx="200" cy="250" rx="150" ry="16"/>
+   <rect class="rg" x="90" y="190" width="220" height="56" rx="8"/><rect class="rg" x="120" y="140" width="160" height="52" rx="8"/><rect class="rg" x="150" y="96" width="100" height="46" rx="8"/>
+   <path class="rg" d="M90 198 Q105 214 120 198 Q135 214 150 198 Q165 214 180 198 Q195 214 210 198 Q225 214 240 198 Q255 214 270 198 Q285 214 300 198 Q310 206 310 198 L310 194 Q310 190 300 190 L100 190 Q90 190 90 196Z"/>
+   <path class="rg" d="M120 148 Q140 164 160 148 Q180 164 200 148 Q220 164 240 148 Q260 164 280 148 L280 146 Q280 140 272 140 L128 140 Q120 140 120 146Z"/>
+   <rect class="rg" x="166" y="66" width="10" height="30"/><rect class="rg" x="196" y="66" width="10" height="30"/><rect class="rg" x="226" y="66" width="10" height="30"/>
+   <path class="rg" d="M171 64 Q162 52 171 40 Q180 52 171 64Z"/><path class="rg" d="M201 64 Q192 52 201 40 Q210 52 201 64Z"/><path class="rg" d="M231 64 Q222 52 231 40 Q240 52 231 64Z"/>
+   <ellipse class="rg" cx="50" cy="80" rx="26" ry="32"/><ellipse class="rg" cx="350" cy="70" rx="26" ry="32"/><path class="rg" d="M50 112 Q44 150 56 190"/><path class="rg" d="M350 102 Q356 140 344 180"/>`
+];
+PAGES.push(...PAGES2);
 function gColoring(v){
   let pi = S.level.page||0, color = "#ef4444";
   const draw = ()=>{
     v.innerHTML = `<div class="canvasWrap"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" id="pg" style="background:#fff">${PAGES[pi]}</svg></div>
       <div class="tools">${PAL.map((c,i)=>`<button class="col ${c===color?"on":""}" data-c="${c}" style="background:${c}"></button>`).join("")}
-      <button class="tbtn" id="bNext">➡️</button><button class="tbtn" id="bOk">✅</button></div>`;
+      <button class="tbtn" id="bPick">📚</button><button class="tbtn" id="bNext">➡️</button><button class="tbtn" id="bOk">✅</button></div>`;
     v.querySelectorAll(".rg").forEach(r=>{ r.setAttribute("fill","#fff"); r.setAttribute("stroke","#1f2937"); r.setAttribute("stroke-width","4"); r.setAttribute("stroke-linejoin","round");
       r.addEventListener("pointerdown", e=>{ e.preventDefault(); r.setAttribute("fill", color); SFX.pop(); }); });
     v.querySelectorAll(".col").forEach(b=>b.onclick=()=>{ SFX.tap(); color = b.dataset.c; v.querySelectorAll(".col").forEach(x=>x.classList.toggle("on", x===b)); });
     $("#bNext").onclick = ()=>{ SFX.whoosh(); pi = (pi+1)%PAGES.length; S.level.page = pi; save(); draw(); };
+    $("#bPick").onclick = ()=>{ SFX.pop(); const g = document.createElement("div"); g.className = "gal pick";
+      g.innerHTML = PAGES.map((pg,i)=>`<button class="pgthumb ${i===pi?"on":""}" data-i="${i}"><svg viewBox="0 0 400 300">${pg.replace(/class="rg"/g,'fill="#fff" stroke="#1f2937" stroke-width="5"')}</svg></button>`).join("");
+      g.onclick = e=>{ const t = e.target.closest(".pgthumb"); if(t){ pi = +t.dataset.i; S.level.page = pi; save(); SFX.whoosh(); draw(); } else g.remove(); };
+      v.appendChild(g); };
     $("#bOk").onclick = ()=>bravo(true);
     hint(v.querySelector(".col.on"), v.querySelectorAll(".rg")[4]);
   };
@@ -860,31 +931,54 @@ function gPizza(v){
   $("#nx").onclick = ()=>{ SFX.pop(); open(gPizza, $("#title").textContent, G("food").c); };
   hint(v.querySelector(`.ingbtn[data-k="${kinds[0][0]}"]`), null, true);
 }
-const teddy = (c, big)=>`<svg viewBox="0 0 200 260" style="width:100%;height:100%;overflow:visible">
-  <circle cx="62" cy="42" r="20" fill="#b45309"/><circle cx="138" cy="42" r="20" fill="#b45309"/><circle cx="100" cy="72" r="48" fill="#d97706"/>
-  <circle cx="82" cy="66" r="6" fill="#111"/><circle cx="118" cy="66" r="6" fill="#111"/><ellipse cx="100" cy="88" rx="16" ry="12" fill="#fde68a"/><circle cx="100" cy="84" r="5" fill="#111"/>
-  <path ${big?'class="dz" data-p="hat"':''} d="M56 40 Q100 -6 144 40 Z" fill="${c.hat}" stroke="#1f2937" stroke-width="4"/>
-  <path ${big?'class="dz" data-p="shirt"':''} d="M54 122 L146 122 L160 190 L40 190 Z" fill="${c.shirt}" stroke="#1f2937" stroke-width="4"/>
-  <path ${big?'class="dz" data-p="pants"':''} d="M46 188 L154 188 L150 232 L104 232 L100 210 L96 232 L50 232 Z" fill="${c.pants}" stroke="#1f2937" stroke-width="4"/>
-  <ellipse ${big?'class="dz" data-p="shoes"':''} cx="72" cy="244" rx="28" ry="13" fill="${c.shoes}" stroke="#1f2937" stroke-width="4"/>
-  <ellipse ${big?'data-p="shoes" class="dz"':''} cx="128" cy="244" rx="28" ry="13" fill="${c.shoes}" stroke="#1f2937" stroke-width="4"/></svg>`;
+const HEADS = {
+  ours:{n:"Nounours", h:`<circle cx="62" cy="42" r="20" fill="#b45309"/><circle cx="138" cy="42" r="20" fill="#b45309"/><circle cx="100" cy="72" r="48" fill="#d97706"/>
+    <circle cx="82" cy="66" r="6" fill="#111"/><circle cx="118" cy="66" r="6" fill="#111"/><ellipse cx="100" cy="88" rx="16" ry="12" fill="#fde68a"/><circle cx="100" cy="84" r="5" fill="#111"/>`},
+  lapin:{n:"Lapin", h:`<ellipse cx="76" cy="10" rx="14" ry="40" fill="#e5e7eb" stroke="#9ca3af" stroke-width="3"/><ellipse cx="124" cy="10" rx="14" ry="40" fill="#e5e7eb" stroke="#9ca3af" stroke-width="3"/>
+    <ellipse cx="76" cy="12" rx="6" ry="28" fill="#f9a8d4"/><ellipse cx="124" cy="12" rx="6" ry="28" fill="#f9a8d4"/><circle cx="100" cy="74" r="46" fill="#f3f4f6" stroke="#9ca3af" stroke-width="3"/>
+    <circle cx="82" cy="68" r="6" fill="#111"/><circle cx="118" cy="68" r="6" fill="#111"/><path d="M94 84 L106 84 L100 91Z" fill="#ec4899"/><path d="M100 91 Q92 100 86 96 M100 91 Q108 100 114 96" stroke="#111" stroke-width="3" fill="none"/>`},
+  chat:{n:"Minou", h:`<path d="M58 54 L62 10 L92 34Z" fill="#fb923c" stroke="#c2410c" stroke-width="3"/><path d="M142 54 L138 10 L108 34Z" fill="#fb923c" stroke="#c2410c" stroke-width="3"/>
+    <circle cx="100" cy="74" r="46" fill="#fb923c" stroke="#c2410c" stroke-width="3"/><ellipse cx="82" cy="68" rx="6" ry="8" fill="#14532d"/><ellipse cx="118" cy="68" rx="6" ry="8" fill="#14532d"/>
+    <path d="M95 84 L105 84 L100 90Z" fill="#be185d"/><path d="M60 86 L86 88 M60 96 L86 92 M140 86 L114 88 M140 96 L114 92" stroke="#7c2d12" stroke-width="2.5"/>`},
+  panda:{n:"Panda", h:`<circle cx="62" cy="40" r="20" fill="#111"/><circle cx="138" cy="40" r="20" fill="#111"/><circle cx="100" cy="72" r="48" fill="#fff" stroke="#111" stroke-width="3"/>
+    <ellipse cx="80" cy="68" rx="13" ry="16" fill="#111" transform="rotate(-20 80 68)"/><ellipse cx="120" cy="68" rx="13" ry="16" fill="#111" transform="rotate(20 120 68)"/>
+    <circle cx="82" cy="66" r="4" fill="#fff"/><circle cx="118" cy="66" r="4" fill="#fff"/><ellipse cx="100" cy="88" rx="9" ry="6" fill="#111"/>`},
+  grenouille:{n:"Grenouille", h:`<circle cx="74" cy="34" r="20" fill="#4ade80" stroke="#15803d" stroke-width="3"/><circle cx="126" cy="34" r="20" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
+    <ellipse cx="100" cy="76" rx="54" ry="42" fill="#4ade80" stroke="#15803d" stroke-width="3"/><circle cx="74" cy="32" r="10" fill="#fff"/><circle cx="126" cy="32" r="10" fill="#fff"/><circle cx="76" cy="33" r="5" fill="#111"/><circle cx="124" cy="33" r="5" fill="#111"/>
+    <path d="M70 88 Q100 112 130 88" stroke="#15803d" stroke-width="4" fill="none"/><circle cx="66" cy="80" r="6" fill="#f9a8d4"/><circle cx="134" cy="80" r="6" fill="#f9a8d4"/>`},
+  robot:{n:"Robot", h:`<line x1="100" y1="22" x2="100" y2="2" stroke="#475569" stroke-width="5"/><circle cx="100" cy="0" r="8" fill="#ef4444"/>
+    <rect x="56" y="24" width="88" height="96" rx="18" fill="#cbd5e1" stroke="#475569" stroke-width="4"/><rect x="44" y="56" width="12" height="28" rx="4" fill="#94a3b8"/><rect x="144" y="56" width="12" height="28" rx="4" fill="#94a3b8"/>
+    <rect x="68" y="50" width="64" height="30" rx="10" fill="#0f172a"/><circle cx="86" cy="65" r="7" fill="#22d3ee"/><circle cx="114" cy="65" r="7" fill="#22d3ee"/>
+    <rect x="80" y="92" width="40" height="10" rx="4" fill="#64748b"/><path d="M84 92 V102 M92 92 V102 M100 92 V102 M108 92 V102 M116 92 V102" stroke="#cbd5e1" stroke-width="2"/>`}
+};
+const HEAD_KEYS = Object.keys(HEADS);
+const dressSVG = (k, c, big)=>{ const z = p => big ? `class="dz" data-p="${p}"` : "";
+  return `<svg viewBox="-6 -14 212 282" style="width:100%;height:100%">
+  ${HEADS[k].h}
+  <path ${z("hat")} d="M56 40 Q100 -6 144 40 Z" fill="${c.hat}" stroke="#1f2937" stroke-width="4"/>
+  <path ${z("shirt")} d="M54 122 L146 122 L160 190 L40 190 Z" fill="${c.shirt}" stroke="#1f2937" stroke-width="4"/>
+  <path ${z("pants")} d="M46 188 L154 188 L150 232 L104 232 L100 210 L96 232 L50 232 Z" fill="${c.pants}" stroke="#1f2937" stroke-width="4"/>
+  ${big?`<rect ${z("shoes")} x="36" y="226" width="128" height="40" fill="transparent"/>`:""}
+  <ellipse ${z("shoes")} cx="72" cy="246" rx="30" ry="14" fill="${c.shoes}" stroke="#1f2937" stroke-width="4"/>
+  <ellipse ${z("shoes")} cx="128" cy="246" rx="30" ry="14" fill="${c.shoes}" stroke="#1f2937" stroke-width="4"/></svg>`; };
 function gDress(v){
   const lv = S.level.dress||1;
-  const parts = ["shirt","pants","hat","shoes"].slice(0, Math.min(4, 1+lv));
+  const who = HEAD_KEYS[(lv-1) % HEAD_KEYS.length];
+  const parts = shuffle(["shirt","pants","shoes","hat"]).slice(0, Math.min(4, 1+lv));
   const model = {hat:"#fff",shirt:"#fff",pants:"#fff",shoes:"#fff"}, cur = {hat:"#fff",shirt:"#fff",pants:"#fff",shoes:"#fff"};
   parts.forEach(p=>model[p] = pick(COLS)[0]);
-  let color = COLS[0][0];
+  let color = COLS[0][0], won = false;
   v.innerHTML = `<div class="stage" style="background:linear-gradient(#fce7f3,#e9d5ff)">
-    <div style="position:absolute;left:3%;top:3%;width:min(26vw,150px);height:min(34vw,200px);background:#fff;border-radius:24px;padding:8px;border:5px solid #fde047;box-shadow:0 6px 0 rgba(0,0,0,.15)">${teddy(model)}</div>
-    <div id="big" style="position:absolute;left:50%;top:4%;transform:translateX(-30%);width:min(52vw,300px);height:min(60vh,400px)">${teddy(cur,true)}</div>
+    <div style="position:absolute;left:2%;top:3%;width:min(24vw,150px);height:calc(100% - 120px);max-height:220px;background:#fff;border-radius:24px;padding:6px;border:5px solid #fde047;box-shadow:0 6px 0 rgba(0,0,0,.15)">${dressSVG(who, model)}</div>
+    <div id="big" style="position:absolute;left:30%;right:4%;top:2%;bottom:96px">${dressSVG(who, cur, true)}</div>
     <div class="tools">${COLS.map((c,i)=>`<button class="col ${i===0?"on":""}" data-c="${c[0]}" style="background:${c[0]};width:60px;height:60px"></button>`).join("")}</div></div>`;
-  say("Habille Nounours comme le modèle !");
+  say(`Habille ${HEADS[who].n} comme le modèle !`);
   v.querySelectorAll(".col").forEach(b=>b.onclick=()=>{ SFX.tap(); color = b.dataset.c; v.querySelectorAll(".col").forEach(x=>x.classList.toggle("on", x===b)); });
   const bind = ()=>v.querySelectorAll("#big .dz").forEach(z=>z.addEventListener("pointerdown", e=>{
-    e.preventDefault(); const p = z.dataset.p; if(!parts.includes(p)){ oops($("#big")); return; }
-    cur[p] = color; $("#big").innerHTML = teddy(cur, true); bind(); SFX.pop();
-    if(cur[p] === model[p]) small($("#big"));
-    if(parts.every(q=>cur[q]===model[q])){ bravo(true); S.level.dress = lv+1; save(); later(()=>open(gDress, $("#title").textContent, G("color").c), 2200); }
+    e.preventDefault(); if(won) return; const p = z.dataset.p;
+    cur[p] = color; $("#big").innerHTML = dressSVG(who, cur, true); bind(); SFX.pop();
+    if(parts.includes(p) && cur[p] === model[p]) small($("#big"));
+    if(parts.every(q=>cur[q]===model[q])){ won = true; bravo(true); say(`Bravo ! ${HEADS[who].n} est tout beau !`); S.level.dress = lv+1; save(); later(()=>open(gDress, $("#title").textContent, G("color").c), 2400); }
   }));
   bind();
   hint(v.querySelector(`.col[data-c="${model[parts[0]]}"]`), v.querySelector(`#big .dz[data-p="${parts[0]}"]`));
