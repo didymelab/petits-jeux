@@ -1039,7 +1039,12 @@ setInterval(()=>{
 }, 10000);
 
 updStars(); open(home);
-if("serviceWorker" in navigator && location.protocol === "https:"){ try{ navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){} }
+if("serviceWorker" in navigator && location.protocol === "https:"){ try{ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}); }catch(e){} }
+/* mise a jour auto : a chaque retour sur l'appli, on regarde s'il y a une nouvelle version */
+const APP_VERSION = "202612101308";
+async function checkUpdate(){ if(location.protocol!=="https:") return; try{ const t = await fetch("./index.html?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()); const m = t.match(/APP_VERSION = "(\d+)"/); if(m && m[1]!==APP_VERSION) location.reload(); }catch(e){} }
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) checkUpdate(); }); addEventListener("pageshow", checkUpdate); setTimeout(checkUpdate, 3000);
+
 if("speechSynthesis" in window){ try{ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
 }
 </script>
